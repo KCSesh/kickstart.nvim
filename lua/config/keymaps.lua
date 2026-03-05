@@ -262,4 +262,8 @@ M.setup_rustacean_keymaps = function(bufnr)
 	end, vim.tbl_extend("force", opts, { desc = "Rust debuggables" }))
 end
 
+M.setup_render_markdown_keymaps = function()
+	map("n", "<leader>mr", "<cmd>RenderMarkdown toggle<cr>", { desc = "[M]arkdown [R]ender toggle" })
+end
+
 return M
