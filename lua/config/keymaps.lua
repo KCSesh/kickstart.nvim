@@ -266,4 +266,21 @@ M.setup_render_markdown_keymaps = function()
 	map("n", "<leader>mr", "<cmd>RenderMarkdown toggle<cr>", { desc = "[M]arkdown [R]ender toggle" })
 end
 
+-- ===== IMAGE ZOOM =====
+local function zoom_image(factor)
+	local images = require("image").get_images({ window = vim.api.nvim_get_current_win() })
+	for _, img in ipairs(images) do
+		local w = img.rendered_geometry.width or img.geometry.width or 20
+		local h = img.rendered_geometry.height or img.geometry.height or 10
+		img:render({ width = math.floor(w * factor), height = math.floor(h * factor) })
+	end
+end
+
+map("n", "<leader>ii", function() zoom_image(1.3) end, { desc = "[I]mage [I]n (zoom in)" })
+map("n", "<leader>io", function() zoom_image(0.7) end, { desc = "[I]mage [O]ut (zoom out)" })
+map("n", "<leader>it", function()
+	local img = require("image")
+	if img.is_enabled() then img.disable() else img.enable() end
+end, { desc = "[I]mage [T]oggle" })
+
 return M

@@ -1,8 +1,9 @@
 return {
   "3rd/image.nvim",
-  ft = "markdown",
   opts = {
     backend = "kitty",
+    max_width_window_percentage = 200,
+    max_height_window_percentage = 200,
     integrations = {
       markdown = {
         enabled = true,

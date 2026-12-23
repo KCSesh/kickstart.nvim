@@ -19,6 +19,9 @@ require("config.autocmds")
 
 -- Setup plugins
 require("lazy").setup("plugins", {
+  rocks = {
+    hererocks = true,
+  },
   change_detection = {
     notify = false,
   },
